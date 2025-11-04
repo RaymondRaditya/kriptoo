@@ -1,0 +1,37 @@
+{
+    "eb07b4ec40336ee78f8bedd13c03f8f0c45b04d2b73de0d4d1ae187c689301b7": {
+        "password": "a665a45920422f9d417e4867efdc4fb8a04a1f3fff1fa07e998e86f7f7a27ae3",
+        "encrypted_data": "ddc57cdd6a8ebfec10269f277991d71138d9cb25d8a70a4f4c97a7cacac17c10f743af2c1a583ad5ca8dce5b4ec75a15",
+        "total_poin": 18
+    },
+    "7999a4512551ab7915e0e740315023b7c642810d21537188e58775991516729f": {
+        "password": "7902699be42c8a8e46fbbb4501726517e86b22c56a189f7625a6da49081b2451",
+        "encrypted_data": "7d7e85ff9ac0d8c321a724ac33208b26977f810377302d1465e394d0d86462852dd677ac7405669eeaf51e56996eec95",
+        "total_poin": 9
+    },
+    "02f9e809c9282f7d51e608e3c50339a8c50e4be51621df3d888ffb84067281b0": {
+        "password": "a665a45920422f9d417e4867efdc4fb8a04a1f3fff1fa07e998e86f7f7a27ae3",
+        "encrypted_data": "ba7f6d4325afb7da5fa679b8adc3c23d28600374d730c8d70b9840abfb08b68f4e37921fae0220e7944f5e341399faf3",
+        "total_poin": 24
+    },
+    "2df375305a34f89cf328af087d45b2782b851dc074cd89c70350264d5265f696": {
+        "password": "6b51d431df5d7f141cbececcf79edf3dd861c3b4069f0b11661a3eefacbba918",
+        "encrypted_data": "00cc992475fb812b3d51a0d0e5100bacc7c25861210a3627e862a0288653681d9485f1ec500322ac8a6afbf9a7729223",
+        "total_poin": 6
+    },
+    "23fc640350d1aa5e907ff763b69e38d8ee3fbfbe035bd80b5cee8f6ee7fbd0a7": {
+        "password": "6b51d431df5d7f141cbececcf79edf3dd861c3b4069f0b11661a3eefacbba918",
+        "encrypted_data": "28130dcdfcf4835b1744d6369a537c3a15e283b5767b3b8afd4d6ca6e5848249",
+        "total_poin": 0
+    },
+    "1a150a9e70627f24f652011a7de9155a5979d685b9cf1757db735a301a7c794b": {
+        "password": "83cf8b609de60036a8277bd0e96135751bbc07eb234256d4b65b893360651bf2",
+        "encrypted_data": "c75708a21f20a654978e7a1bd5959ef08b11c5961c62f2eceb50c2056cddb40a682a0bfb94547111c70dfe9815ab8e89",
+        "total_poin": 84
+    },
+    "1628bc50562040440ff105153857ca01a29a635385d06e30889bfd2f37ce9ecc": {
+        "password": "9b871512327c09ce91dd649b3f96a63b7408ef267c8cc5710114e629730cb61f",
+        "encrypted_data": "1277499b26c60b1a31b1b1cbd6117514167c6566c094f1fabac031556b0d6cee",
+        "total_poin": 2700
+    }
+}

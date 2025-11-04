@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Struk Pesanan</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&family=Source+Code+Pro:wght@400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif; /* Font default untuk tombol */
+            display: grid;
+            place-items: center;
+            min-height: 100vh;
+            margin: 0;
+            background-image: url('https://images.pexels.com/photos/1695052/pexels-photo-1695052.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1');
+            background-size: cover;
+            background-position: fixed; /* Latar belakang tetap */
+            padding: 40px 0;
+        }
+        
+        /* --- INI BAGIAN UTAMA DESAIN STRUK --- */
+        
+        .container {
+            /* Mengubah font utama jadi monospace, seperti printer kasir */
+            font-family: 'Source Code Pro', 'Courier New', monospace;
+            background-color: #ffffff; /* Putih bersih seperti kertas */
+            border: 1px solid #ccc;
+            padding: 25px;
+            border-radius: 8px; /* Sedikit lengkungan agar tidak kaku */
+            
+            /* Dibuat sempit seperti kertas struk */
+            width: 90%;
+            max-width: 360px; 
+            
+            box-sizing: border-box;
+            text-align: left; /* Teks struk rata kiri */
+            color: #000000; /* Teks hitam pekat */
+            
+            /* Bayangan agar menonjol dari background */
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        /* Header struk (Nama Toko, dll) */
+        .header {
+            text-align: center; /* Header di tengah */
+            border-bottom: 2px dashed #000; /* Garis putus-putus hitam */
+            padding-bottom: 15px;
+            margin-bottom: 20px;
+        }
+        
+        /* Hapus font Pacifico, ganti font bold biasa */
+        h2 {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            font-size: 1.8rem;
+            color: #000;
+            margin: 0 0 5px 0;
+        }
+        
+        /* Tambahan info toko agar terlihat nyata */
+        .header p {
+            font-family: 'Source Code Pro', 'Courier New', monospace;
+            margin: 2px 0;
+            font-size: 0.9rem;
+        }
+
+        .customer-info {
+            text-align: center;
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        /* Detail item */
+        .receipt-details {
+            list-style-type: none;
+            padding: 0;
+            margin: 0 0 20px 0;
+            font-size: 0.95rem; /* Ukuran font struk */
+        }
+        
+        .receipt-details li {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            /* Hapus garis putus-putus per item agar lebih bersih */
+            border-bottom: none; 
+        }
+        
+        /* Bagian Total */
+        .total-section {
+            border-top: 2px dashed #000;
+            border-bottom: 2px dashed #000;
+            padding: 15px 0;
+            margin-top: 15px;
+        }
+        
+        .total-section li {
+            font-weight: 600;
+            font-size: 1.2rem;
+            padding: 5px 0;
+        }
+        
+        .receipt-details li span:first-child {
+            font-weight: normal; /* Label tidak perlu bold */
+            padding-right: 15px;
+        }
+
+        /* Footer struk */
+        .footer {
+            text-align: center;
+            font-size: 0.9rem;
+            margin-top: 25px;
+        }
+        
+        /* --- Tombol Aksi (Download & Kembali) --- */
+        .action-button {
+            display: block;
+            padding: 12px 25px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: background-color 0.3s ease;
+            border: none;
+            width: 100%;
+            box-sizing: border-box;
+            margin-top: 15px;
+            cursor: pointer;
+            
+            /* Font tombol pakai Poppins agar beda dari struk */
+            font-family: 'Poppins', sans-serif; 
+        }
+        .download-button {
+            background-color: #6F4E37;
+            color: white;
+        }
+        .download-button:hover { background-color: #5a3f2b; }
+        
+        .back-link {
+            background-color: #f1f1f1;
+            color: #5D4037;
+            border: 1px solid #ddd;
+        }
+        .back-link:hover { background-color: #e7e7e7; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        
+        <div class="header">
+            <h2>Kopi Kripto</h2>
+            <p>Jl. Tambak Bayan No 2</p>
+            <p>Telp: (+62) 8555-1234</p>
+            <p>********************************</p>
+        </div>
+        
+        <p class="customer-info">Pesanan Non-Member</p>
+        
+        <ul class="receipt-details">
+            <li>
+                <span>{{ order.item }}</span>
+                <span>Rp {{ "{:,.0f}".format(order.unit_price) }}</span>
+            </li>
+            <li>
+                <span>(Jumlah: x {{ order.quantity }})</span>
+                <span></span>
+            </li>
+        </ul>
+
+        <ul class="receipt-details total-section">
+            <li>
+                <span>Total Bayar:</span>
+                <span>Rp {{ "{:,.0f}".format(order.total) }}</span>
+            </li>
+        </ul>
+        
+        <div class="footer">
+            <p>-- Terima Kasih --</p>
+        </div>
+
+        <a href="{{ url_for('download_file', filename=filename) }}" class="action-button download-button" download>
+            Download Struk (Gambar)
+        </a>
+
+        <a href="{{ url_for('create_order') }}" class="action-button back-link">
+            Buat Pesanan Lain
+        </a>
+    </div>
+</body>
+</html>

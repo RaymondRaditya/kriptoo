@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Selamat Datang</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&family=Pacifico&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            display: grid;
+            place-items: center;
+            min-height: 100vh;
+            margin: 0;
+            background-image: url('https://images.pexels.com/photos/1695052/pexels-photo-1695052.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1');
+            background-size: cover;
+            background-position: center;
+        }
+        .container {
+            background-color: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px) saturate(120%);
+            -webkit-backdrop-filter: blur(12px) saturate(120%);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 8px 32px 0 rgba(46, 31, 19, 0.3);
+            border-radius: 16px;
+            padding: 40px 50px;
+            width: 350px;
+            text-align: center;
+        }
+        h2 {
+            font-family: 'Pacifico', cursive;
+            color: #5D4037; 
+            font-size: 2.5rem;
+            margin-top: 0;
+            margin-bottom: 25px;
+        }
+        .login-choice a {
+            display: block;
+            padding: 15px;
+            width: 100%;
+            background-color: #6F4E37; 
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            box-sizing: border-box;
+            margin-bottom: 15px;
+        }
+        .login-choice a.member {
+            background-color: #FFF;
+            color: #6F4E37;
+            border: 2px solid #6F4E37;
+        }
+        .login-choice a:hover {
+            transform: scale(1.05);
+        }
+        .flash { padding: 12px; margin-bottom: 20px; border-radius: 8px; font-size: 0.9rem; border: 1px solid; background-color: rgba(255, 255, 255, 0.7); }
+        .flash.success { color: #2E7D32; border-color: #A5D6A7; background-color: rgba(232, 245, 233, 0.85); }
+        .flash.error { color: #C62828; border-color: #EF9A9A; background-color: rgba(255, 235, 238, 0.85); }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Selamat Datang</h2>
+        
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="flash {{ category }}">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <p style="color: #4E342E; font-weight: 600;">Silakan pilih tipe login:</p>
+        
+        <div class="login-choice">
+            <a href="{{ url_for('login') }}" class="admin-karyawan">Login Staf (Admin/Kasir)</a>
+            <a href="{{ url_for('member_login') }}" class="member">Login Member</a>
+        </div>
+    </div>
+</body>
+</html>
